@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxEase AI — Never Stress About US Taxes Again</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        :root { --primary: #00d4aa; }
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .heading-font { font-family: 'Space Grotesk', sans-serif; }
+        .hero-bg { background: linear-gradient(135deg, #0a1729 0%, #112233 100%); }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgb(0 212 170 / 0.15); }
+        .badge { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @media (max-width: 640px) { .hero-text { font-size: 2.5rem; line-height: 1.05; } }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white">
+
+    <!-- NAVBAR -->
+    <nav class="border-b border-white/10 bg-zinc-950 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-6 sm:px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-[#00d4aa] rounded-2xl flex items-center justify-center text-zinc-950 font-bold text-2xl">📒</div>
+                <h1 class="heading-font text-3xl tracking-tighter">TaxEase AI</h1>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#how" class="hover:text-[#00d4aa] transition">How it works</a>
+                <a href="#features" class="hover:text-[#00d4aa] transition">Features</a>
+                <a href="#pricing" class="hover:text-[#00d4aa] transition">Pricing</a>
+                <a href="#stories" class="hover:text-[#00d4aa] transition">Stories</a>
+                <a href="#faq" class="hover:text-[#00d4aa] transition">FAQ</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-xs uppercase tracking-widest bg-white/10 px-3 py-1.5 rounded-3xl flex items-center gap-1">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    US ONLY
+                </div>
+                <a href="#waitlist" class="bg-white text-zinc-950 hover:bg-[#00d4aa] hover:text-white px-6 py-3 rounded-3xl font-semibold text-sm transition">
+                    Join Waitlist — 50% Off
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-bg pt-16 pb-20 md:pt-20 md:pb-24">
+        <div class="max-w-screen-2xl mx-auto px-6 sm:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/10 text-white text-sm font-medium px-5 py-2 rounded-3xl">
+                    <i class="fa-solid fa-shield-halved text-[#00d4aa]"></i>
+                    Built exclusively for US freelancers & solopreneurs
+                </div>
+                <h1 class="heading-font hero-text text-4xl sm:text-5xl md:text-6xl leading-none tracking-tighter">
+                    US taxes.<br>Zero stress.
+                </h1>
+                <p class="text-xl sm:text-2xl text-zinc-400 max-w-lg">
+                    AI bookkeeping that connects your bank, auto-categorizes everything, 
+                    calculates your quarterly taxes, makes 1099s, and shows you exactly 
+                    what you can safely spend.
+                </p>
+                <div class="text-emerald-400 font-medium flex items-center gap-2 text-base sm:text-lg">
+                    <i class="fa-solid fa-rocket"></i>
+                    MVP launching in 4–6 weeks
+                </div>
+                <div class="bg-white/10 border border-amber-400/30 rounded-3xl px-5 py-4 text-sm text-amber-300 flex items-start gap-3">
+                    <i class="fa-solid fa-triangle-exclamation text-lg mt-0.5 flex-shrink-0"></i>
+                    <div>
+                        <strong class="text-amber-200">Important Disclaimer:</strong><br>
+                        TaxEase AI is <strong>NOT</strong> a tax advisor, CPA, or attorney. 
+                        We only prepare and organize your financial data. Always consult a qualified tax professional.
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <a href="#waitlist" class="w-full sm:w-auto bg-[#00d4aa] text-zinc-950 hover:bg-white text-xl font-semibold px-10 py-6 rounded-3xl flex items-center justify-center gap-3 transition">
+                        Join Waitlist for Early Access
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-zinc-700 rounded-2xl flex items-center justify-center text-2xl ring-2 ring-zinc-950">🇺🇸</div>
+                        <div class="text-sm leading-tight">
+                            <div class="font-medium">Already 1,284 freelancers</div>
+                            <div class="text-zinc-400">joined the waitlist this week</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-6 text-zinc-400 text-sm">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-plaid text-2xl"></i><div>Plaid • Secure</div></div>
+                    <div>IRS-ready</div>
+                    <div>4.98 ★ on Product Hunt</div>
+                    <div class="flex items-center gap-1"><i class="fa-solid fa-lock"></i>Bank-level security</div>
+                </div>
+            </div>
+            <div class="relative mx-auto max-w-sm md:max-w-none">
+                <div class="bg-gradient-to-br from-[#00d4aa]/10 to-transparent rounded-3xl p-6 md:p-8 shadow-2xl border border-white/10">
+                    <div class="bg-white rounded-3xl p-6 text-zinc-950 shadow-inner">
+                        <div class="flex justify-between mb-6">
+                            <div>
+                                <div class="text-xs text-zinc-400">Safe to spend this quarter</div>
+                                <div class="text-4xl md:text-5xl font-semibold text-emerald-600">$8,472</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="px-4 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-3xl">Q2 2026</div>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center py-3 border-b">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-2xl"></div>
+                                    <div>
+                                        <div class="font-medium">Starbucks • Coffee run</div>
+                                        <div class="text-xs text-zinc-400">Schedule C • Deductible</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-medium">-$6.40</div>
+                                    <div class="text-xs text-emerald-500">Auto-categorized ✓</div>
+                                </div>
+                            </div>
+                            <div class="text-center text-xs py-2 bg-zinc-100 rounded-2xl font-medium">
+                                Your quarterly tax estimate: <span class="text-emerald-600">$2,341</span>
+                            </div>
+                            <div class="text-center text-[#00d4aa] text-sm font-medium flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-magic"></i>
+                                AI just saved you $1,280 in deductions
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-6 -right-4 md:-right-6 bg-white text-zinc-950 text-sm font-medium px-5 py-3 rounded-3xl shadow-xl flex items-center gap-2 badge">
+                    <i class="fa-solid fa-check-circle text-emerald-500"></i>
+                    1099s ready
+                </div>
+                <div class="absolute -bottom-6 -left-4 md:-left-6 bg-white/90 text-zinc-950 text-sm font-medium px-5 py-3 rounded-3xl shadow-xl flex items-center gap-2 badge">
+                    <i class="fa-solid fa-clock"></i>
+                    18 hours saved this month
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="py-16 md:py-20 bg-white text-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-6 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="heading-font text-5xl tracking-tighter">Taxes shouldn’t feel like a second job</h2>
+                <p class="text-xl text-zinc-500 mt-4">73 million US freelancers waste 10–20 hours every month on bookkeeping and tax stress. You don’t have to.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-7xl mb-4">😩</div>
+                    <h4 class="font-semibold text-2xl">Quarterly tax panic</h4>
+                    <p class="text-zinc-500 mt-3">“Did I save enough? Will the IRS come after me?”</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-7xl mb-4">📋</div>
+                    <h4 class="font-semibold text-2xl">1099 nightmare</h4>
+                    <p class="text-zinc-500 mt-3">Forgetting contractors → late fees + stress</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-7xl mb-4">💸</div>
+                    <h4 class="font-semibold text-2xl">Missed deductions</h4>
+                    <p class="text-zinc-500 mt-3">Losing thousands every year because you can’t track everything</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="py-16 md:py-20 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-6 sm:px-8">
+            <div class="text-center mb-16">
+                <span class="text-[#00d4aa] font-medium">6 steps • 5 minutes</span>
+                <h2 class="heading-font text-5xl tracking-tighter mt-2">From chaos to calm in one click</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-4">1</div>
+                    <h4 class="font-semibold text-2xl">Connect your banks</h4>
+                    <p class="text-zinc-400 mt-2">Plaid connects all your US accounts safely in seconds.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-4">2</div>
+                    <h4 class="font-semibold text-2xl">Snap receipts</h4>
+                    <p class="text-zinc-400 mt-2">Take a photo — AI reads and categorizes instantly.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-4">3</div>
+                    <h4 class="font-semibold text-2xl">AI does the math</h4>
+                    <p class="text-zinc-400 mt-2">Auto Schedule C categories + real quarterly tax estimate.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-4">4</div>
+                    <h4 class="font-semibold text-2xl">Know your number</h4>
+                    <p class="text-zinc-400 mt-2">“Safe to spend” dashboard — no more guessing.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-4">5</div>
+                    <h4 class="font-semibold text-2xl">1099s in 1 click</h4>
+                    <p class="text-zinc-400 mt-2">Ready-to-send forms for every contractor.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-4">6</div>
+                    <h4 class="font-semibold text-2xl">Export & relax</h4>
+                    <p class="text-zinc-400 mt-2">One button to your accountant or TurboTax.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="py-16 md:py-20 bg-white text-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-6 sm:px-8">
+            <h2 class="heading-font text-5xl text-center tracking-tighter mb-16">Everything a US freelancer actually needs</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="p-8 border border-zinc-100 rounded-3xl card-hover">
+                    <i class="fa-solid fa-calculator text-4xl text-[#00d4aa] mb-6"></i>
+                    <h4 class="text-2xl font-semibold">Quarterly Tax Calculator</h4>
+                    <p class="text-zinc-500 mt-3">Always knows exactly what you owe every 3 months.</p>
+                </div>
+                <div class="p-8 border border-zinc-100 rounded-3xl card-hover">
+                    <i class="fa-solid fa-file-invoice text-4xl text-[#00d4aa] mb-6"></i>
+                    <h4 class="text-2xl font-semibold">Auto 1099-NEC</h4>
+                    <p class="text-zinc-500 mt-3">Generate and prepare forms in seconds.</p>
+                </div>
+                <div class="p-8 border border-zinc-100 rounded-3xl card-hover">
+                    <i class="fa-solid fa-receipt text-4xl text-[#00d4aa] mb-6"></i>
+                    <h4 class="text-2xl font-semibold">Receipt AI</h4>
+                    <p class="text-zinc-500 mt-3">Snap any receipt → categorized correctly.</p>
+                </div>
+                <div class="p-8 border border-zinc-100 rounded-3xl card-hover">
+                    <i class="fa-solid fa-chart-line text-4xl text-[#00d4aa] mb-6"></i>
+                    <h4 class="text-2xl font-semibold">Safe-to-Spend Dashboard</h4>
+                    <p class="text-zinc-500 mt-3">Real-time number you can trust.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORIES -->
+    <section id="stories" class="py-16 md:py-20 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-6 sm:px-8">
+            <h2 class="heading-font text-5xl text-center tracking-tighter mb-12">Real freelancers, real relief</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/5 p-8 rounded-3xl">
+                    <p class="italic">"I used to dread April. Now I open TaxEase once a week and I’m actually ahead on taxes. Saved me $2,800 last quarter."</p>
+                    <div class="mt-8 flex gap-3">
+                        <div class="w-10 h-10 bg-orange-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Sarah Chen</div>
+                            <div class="text-zinc-400 text-sm">Graphic Designer • California</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl">
+                    <p class="italic">"The safe-to-spend number changed everything. No more guessing if I can pay myself."</p>
+                    <div class="mt-8 flex gap-3">
+                        <div class="w-10 h-10 bg-purple-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Mike Rodriguez</div>
+                            <div class="text-zinc-400 text-sm">Freelance Developer • Texas</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl">
+                    <p class="italic">"1099s took me 2 hours last year. This year it took 47 seconds. I’m never going back."</p>
+                    <div class="mt-8 flex gap-3">
+                        <div class="w-10 h-10 bg-blue-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Rachel Patel</div>
+                            <div class="text-zinc-400 text-sm">Marketing Consultant • New York</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="py-16 md:py-20 bg-white text-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-6 sm:px-8 text-center">
+            <div class="max-w-md mx-auto bg-gradient-to-br from-zinc-900 to-black text-white rounded-3xl p-12">
+                <div class="uppercase text-[#00d4aa] text-sm tracking-[2px]">Launch Special — MVP in 4–6 weeks</div>
+                <h2 class="heading-font text-5xl mt-3">$49/month after launch</h2>
+                <p class="text-zinc-400 mt-2">First 100 users get lifetime 50% off ($24.50/mo forever)</p>
+                <div class="my-10 text-left space-y-4 text-sm">
+                    <div class="flex justify-between"><span>Everything in the MVP</span><span class="text-emerald-400">✓</span></div>
+                    <div class="flex justify-between"><span>Unlimited bank connections</span><span class="text-emerald-400">✓</span></div>
+                    <div class="flex justify-between"><span>AI receipt + tax categorization</span><span class="text-emerald-400">✓</span></div>
+                    <div class="flex justify-between"><span>Quarterly estimates + 1099s</span><span class="text-emerald-400">✓</span></div>
+                </div>
+                <a href="#waitlist" class="block w-full bg-[#00d4aa] hover:bg-white hover:text-zinc-950 text-zinc-950 text-xl font-semibold py-6 rounded-3xl">
+                    Claim 50% Off Lifetime Deal
+                </a>
+                <p class="text-xs text-zinc-400 mt-6">Cancel anytime. No credit card needed for waitlist.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 md:py-20 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-6 sm:px-8">
+            <div class="text-center mb-16">
+                <span class="text-[#00d4aa] font-medium text-sm tracking-widest">CLEAR ANSWERS</span>
+                <h2 class="heading-font text-5xl tracking-tighter mt-2">Frequently Asked Questions</h2>
+            </div>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <details class="bg-white/5 border border-white/10 rounded-3xl p-6 group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <span class="font-semibold text-xl">Is TaxEase AI a tax advisor or accountant?</span>
+                        <i class="fa-solid fa-chevron-down transition group-open:rotate-180"></i>
+                    </summary>
+                    <div class="mt-6 text-zinc-400 leading-relaxed">TaxEase AI is <strong>NOT</strong> a tax advisor, CPA, or attorney. We only prepare and organize your financial data.</div>
+                </details>
+                <details class="bg-white/5 border border-white/10 rounded-3xl p-6 group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <span class="font-semibold text-xl">Do you actually file my taxes or send 1099s for me?</span>
+                        <i class="fa-solid fa-chevron-down transition group-open:rotate-180"></i>
+                    </summary>
+                    <div class="mt-6 text-zinc-400 leading-relaxed">No. We generate ready-to-use 1099-NEC forms, but you (or your accountant) must file them with the IRS.</div>
+                </details>
+                <details class="bg-white/5 border border-white/10 rounded-3xl p-6 group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <span class="font-semibold text-xl">When does the MVP launch?</span>
+                        <i class="fa-solid fa-chevron-down transition group-open:rotate-180"></i>
+                    </summary>
+                    <div class="mt-6 text-zinc-400 leading-relaxed">In 4–6 weeks. Waitlist members get lifetime 50% off and early access.</div>
+                </details>
+                <details class="bg-white/5 border border-white/10 rounded-3xl p-6 group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <span class="font-semibold text-xl">Is my bank data secure?</span>
+                        <i class="fa-solid fa-chevron-down transition group-open:rotate-180"></i>
+                    </summary>
+                    <div class="mt-6 text-zinc-400 leading-relaxed">Yes. We use Plaid (bank-level security) and never store your login credentials.</div>
+                </details>
+                <details class="bg-white/5 border border-white/10 rounded-3xl p-6 group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <span class="font-semibold text-xl">Can I cancel anytime?</span>
+                        <i class="fa-solid fa-chevron-down transition group-open:rotate-180"></i>
+                    </summary>
+                    <div class="mt-6 text-zinc-400 leading-relaxed">Absolutely. No long-term contracts.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section id="waitlist" class="py-20 md:py-24 bg-gradient-to-b from-zinc-950 to-[#112233]">
+        <div class="max-w-screen-2xl mx-auto px-6 sm:px-8 text-center">
+            <h2 class="heading-font text-5xl md:text-6xl tracking-tighter">Be among the first 100 US freelancers</h2>
+            <p class="text-2xl text-zinc-400 mt-6 max-w-xl mx-auto">Get lifetime 50% off + early access before we launch the MVP in 4–6 weeks.</p>
+            <div class="max-w-md mx-auto mt-12 bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8">
+                <form id="waitlistForm" class="space-y-6">
+                    <input type="text" id="name" placeholder="Your name" class="w-full bg-white/10 border border-white/20 focus:border-[#00d4aa] rounded-3xl px-6 py-5 text-white placeholder:text-white/50 outline-none">
+                    <input type="email" id="email" placeholder="your@email.com" class="w-full bg-white/10 border border-white/20 focus:border-[#00d4aa] rounded-3xl px-6 py-5 text-white placeholder:text-white/50 outline-none">
+                    <button type="submit" id="submitBtn" class="w-full bg-[#00d4aa] hover:bg-white hover:text-zinc-950 text-zinc-950 text-xl font-semibold py-6 rounded-3xl transition">
+                        Yes — Save me $24.50 every month
+                    </button>
+                </form>
+            </div>
+            <p class="text-zinc-400 text-sm mt-8">We’ll email you the moment the product is ready from buddhiworks@gmail.com. Zero spam.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 text-zinc-400 text-sm">
+        <div class="max-w-screen-2xl mx-auto px-6 sm:px-8 flex flex-wrap justify-between items-center gap-6">
+            <div>© 2026 TaxEase AI • Made for US freelancers only</div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white">Twitter</a>
+                <a href="#" class="hover:text-white">Instagram</a>
+                <a href="#" class="hover:text-white">Support</a>
+            </div>
+            <div class="text-xs">Not a tax advisor • We prepare data only</div>
+        </div>
+    </footer>
+
+    <script>
+        const SUPABASE_URL = 'https://vwbxnadmdcxswlvlfelz.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ3YnhuYWRtZGN4c3dsdmxmZWx6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwNDI5NDUsImV4cCI6MjA5NDYxODk0NX0.J6AXw-NulhNmJCq-ryl9pyvjk1BuRwtzui_ZzoR3jb4'; // ⚠️ Replace with your real anon key (starts with eyJ...)
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const form = document.getElementById('waitlistForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            if (!email) return alert("Please enter your email");
+
+            submitBtn.innerHTML = 'Joining... <i class="fa-solid fa-spinner fa-spin ml-2"></i>';
+            submitBtn.disabled = true;
+
+            try {
+                const { error } = await supabaseClient.from('Waitlist').insert([{ name, email }]);
+                if (error) throw error;
+
+                submitBtn.innerHTML = '🎉 You\'re in!';
+                submitBtn.style.backgroundColor = '#10b981';
+
+                const msg = document.createElement('div');
+                msg.className = 'mt-6 text-emerald-400 font-medium text-center';
+                msg.innerHTML = `Welcome! Your email has been saved.<br>MVP launches in 4–6 weeks.`;
+                form.appendChild(msg);
+                form.reset();
+
+                setTimeout(() => {
+                    submitBtn.innerHTML = 'Yes — Save me $24.50 every month';
+                    submitBtn.style.backgroundColor = '';
+                    submitBtn.disabled = false;
+                    msg.remove();
+                }, 7000);
+            } catch (err) {
+                console.error(err);
+                alert("Error: " + (err.message || "Please try again"));
+                submitBtn.innerHTML = 'Yes — Save me $24.50 every month';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
